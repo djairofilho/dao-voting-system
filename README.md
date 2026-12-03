@@ -27,24 +27,14 @@ dao-voting-system/
 └── README.md
 ```
 
-## 🚀 Guia de Implementação
+## ✅ O que está implementado
 
-### Fase 1: Configuração Inicial
-1. Instalar dependências
-2. Configurar ambiente
-3. Obter ETH de teste na Sepolia
+- **Token BCI (ERC20)** e **contrato de votação DAO** em Solidity, com deploy na
+  Sepolia e scripts Foundry;
+- **15 testes de contrato** passando (ver resultados abaixo);
+- **Frontend React** com integração MetaMask para criar e votar em propostas.
 
-### Fase 2: Smart Contracts
-1. Criar token BCI (ERC20)
-2. Implementar contrato de votação
-3. Escrever testes
-4. Deploy na testnet
-
-### Fase 3: Frontend
-1. Setup React básico
-2. Integração com MetaMask
-3. Interface de votação
-4. Testes finais
+Projeto desenvolvido para a entidade Blockchain Insper.
 
 ## 🛠️ Tecnologias Utilizadas
 
