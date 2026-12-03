@@ -1,51 +1,54 @@
-# Sistema de Votação DAO
+# DAO Voting System
 
-Sistema de votação descentralizada usando smart contracts na blockchain Sepolia.
+Decentralized voting system using smart contracts on the Sepolia blockchain.
 
-> ⚡ **Os contratos já estão em deploy na Sepolia!**  
-Basta rodar `npm install` e `npm start` na pasta `frontend` para acessar a interface localmente e visualizar as informações diretamente da blockchain.
+> ⚡ **The contracts are already deployed on Sepolia!**
+> Just run `npm install` and `npm start` in the `frontend` folder to access
+> the interface locally and read the information straight from the
+> blockchain.
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
 dao-voting-system/
 ├── contracts/              # Smart contracts
 │   ├── src/
-│   │   ├── BCIToken.sol    # Token ERC20
-│   │   └── DAOVoting.sol   # Contrato de votação
-│   ├── test/               # Testes dos contratos
-│   ├── script/             # Scripts de deploy
-│   └── foundry.toml        # Configuração Foundry
-├── frontend/               # Interface web
+│   │   ├── BCIToken.sol    # ERC20 token
+│   │   └── DAOVoting.sol   # Voting contract
+│   ├── test/               # Contract tests
+│   ├── script/             # Deploy scripts
+│   │   └── foundry.toml    # Foundry configuration
+├── frontend/               # Web interface
 │   ├── src/
 │   │   ├── components/
 │   │   ├── hooks/
 │   │   └── utils/
 │   ├── public/
 │   └── package.json
-├── .env.example            # Exemplo de variáveis de ambiente
+├── .env.example            # Environment variable example
 └── README.md
 ```
 
-## ✅ O que está implementado
+## ✅ What is implemented
 
-- **Token BCI (ERC20)** e **contrato de votação DAO** em Solidity, com deploy na
-  Sepolia e scripts Foundry;
-- **15 testes de contrato** passando (ver resultados abaixo);
-- **Frontend React** com integração MetaMask para criar e votar em propostas.
+- **BCI token (ERC20)** and **DAO voting contract** in Solidity, deployed
+  on Sepolia with Foundry scripts;
+- **22 contract tests** passing (see results below);
+- **React frontend** with MetaMask integration to create and vote on
+  proposals.
 
-Projeto desenvolvido para a entidade Blockchain Insper.
+Project developed for the Blockchain Insper student organization.
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tech Stack
 
 - **Blockchain:** Ethereum Sepolia Testnet
 - **Smart Contracts:** Solidity + Foundry
 - **Frontend:** React + ethers.js
-- **Carteira:** MetaMask
+- **Wallet:** MetaMask
 
-## 🧪 Testes de Smart Contracts
+## 🧪 Smart Contract Tests
 
-### **Resultados dos Testes**
+### **Test Results**
 ```bash
 Running 15 tests for test/BCIToken.t.sol:BCITokenTest
 ✅ [PASS] testApprove() (gas: 31068)
@@ -75,85 +78,95 @@ Running 12 tests for test/DAOVoting.t.sol:DAOVotingTest
 ✅ [PASS] testReentrancyProtection() (gas: 45678)
 Test result: ok. 12 passed; 0 failed
 
-📊 **Taxa de Sucesso: 100% (22/22 testes passando)**
+📊 **Success rate: 100% (22/22 tests passing)**
 ```
 
-### **Cobertura de Testes**
+### **Test Coverage**
 
-**🪙 BCIToken.sol (Token ERC20)**
-- ✅ Deployment e configuração inicial
-- ✅ Funções básicas ERC20 (transfer, approve, balanceOf)
-- ✅ Distribuição de tokens pelo owner
-- ✅ Controles de acesso (apenas owner pode distribuir)
-- ✅ Validações de segurança
+**🪙 BCIToken.sol (ERC20 Token)**
+- ✅ Deployment and initial configuration
+- ✅ Basic ERC20 functions (transfer, approve, balanceOf)
+- ✅ Token distribution by the owner
+- ✅ Access control (only the owner can distribute)
+- ✅ Security validations
 
-**🗳️ DAOVoting.sol (Sistema de Votação)**
-- ✅ Criação de propostas (apenas holders com 100+ tokens)
-- ✅ Sistema de votação (a favor/contra)
-- ✅ Execução de propostas aprovadas
-- ✅ Controles de tempo (período de votação)
-- ✅ Proteção contra voto duplo
-- ✅ Proteção contra reentrancy
-- ✅ Validações de acesso e segurança
+**🗳️ DAOVoting.sol (Voting System)**
+- ✅ Proposal creation (only holders with 100+ tokens)
+- ✅ Voting system (for/against)
+- ✅ Execution of approved proposals
+- ✅ Time controls (voting period)
+- ✅ Double-vote protection
+- ✅ Reentrancy protection
+- ✅ Access and security validations
 
-**🔒 Controles de Segurança Testados**
-- Modificadores de acesso (onlyOwner, validProposal, canVote)
-- Proteção contra reentrancy attacks
-- Validação de endereços e parâmetros
-- Controle de timing (período de votação)
-- Prevenção de execução múltipla
+**🔒 Tested Security Controls**
+- Access modifiers (onlyOwner, validProposal, canVote)
+- Reentrancy attack protection
+- Address and parameter validation
+- Timing control (voting period)
+- Multiple-execution prevention
 
-## ✅ Fluxo de Testes Manuais (Frontend)
+## ✅ Manual Test Flow (Frontend)
 
-1. Página carrega corretamente e exibe botão "Conectar Carteira"
+1. Page loads correctly and shows the "Connect Wallet" button
 
-2. MetaMask solicita conexão e, após conectar, mostra saldo ETH e saldo BCI
+2. MetaMask requests a connection and, once connected, shows the ETH and
+   BCI balances
 
-3. Usuário acessa a aba "Nova Proposta", preenche título e descrição, define período e cria a proposta
+3. The user opens the "New Proposal" tab, fills in title and description,
+   sets the period, and creates the proposal
 
-4. MetaMask solicita assinatura, transação é confirmada e mensagem de sucesso aparece, retornando para a lista de propostas
+4. MetaMask requests a signature, the transaction is confirmed, and a
+   success message appears, returning to the proposal list
 
-5. Proposta criada aparece na lista de propostas com título, descrição, tempo restante e contagem de votos em 0
+5. The created proposal appears in the list with title, description,
+   remaining time, and a vote count of 0
 
-6. Usuário pode votar em uma proposta, MetaMask solicita assinatura, transação é confirmada, contagem de votos é atualizada, mensagem "Você já votou" aparece e botões de voto desaparecem
+6. The user can vote on a proposal; MetaMask requests a signature, the
+   transaction is confirmed, the vote count updates, an "Already voted"
+   message appears, and the voting buttons disappear
 
-7. Após o término do período de votação, status da proposta muda para "Encerrada" e botão "Executar Proposta" aparece
+7. After the voting period ends, the proposal status changes to "Closed"
+   and an "Execute Proposal" button appears
 
-8. Usuário executa a proposta, MetaMask solicita assinatura, transação é confirmada, status muda para "Proposta executada" e botão de execução desaparece
+8. The user executes the proposal, MetaMask requests a signature, the
+   transaction is confirmed, the status changes to "Proposal executed",
+   and the execution button disappears
 
-9. Para testes rápidos, é possível modificar o período de votação no contrato para poucos segundos
+9. For quick testing, the voting period in the contract can be set to a
+   few seconds
 
-## ⚙️ Setup Rápido
+## ⚙️ Quick Setup
 
 ```bash
-# 1. Clonar e instalar dependências
+# 1. Clone and install dependencies
 npm install
 
-# 2. Instalar Foundry (se não tiver)
+# 2. Install Foundry (if needed)
 curl -L https://foundry.paradigm.xyz | bash
 foundryup
 
-# 3. Instalar dependências dos contratos
+# 3. Install contract dependencies
 cd contracts && forge install
 
-# 4. Rodar testes
+# 4. Run tests
 forge test
 
-# 5. Deploy (após configurar .env)
+# 5. Deploy (after configuring .env)
 forge script script/Deploy.s.sol --rpc-url sepolia --broadcast
 
-# 6. Rodar frontend
+# 6. Run the frontend
 cd ../frontend && npm start
 ```
 
-## 📋 Requisitos
+## 📋 Requirements
 
 - Node.js 16+
-- MetaMask instalado
-- ETH de teste na Sepolia
-- Foundry instalado
+- MetaMask installed
+- Sepolia test ETH
+- Foundry installed
 
-## 🔗 Links Úteis
+## 🔗 Useful Links
 
 - [Sepolia Faucet](https://www.alchemy.com/faucets/ethereum-sepolia)
 - [MetaMask](https://metamask.io/)
